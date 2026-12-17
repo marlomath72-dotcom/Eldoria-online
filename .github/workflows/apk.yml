@@ -126,6 +126,7 @@ jobs:
           CHAVE: ${{ secrets.CHAVE }}
           NUMERO: ${{ github.run_number }}
         run: |
+          sed -i 's|</head>|<style>#ip{overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}.ig{flex:1 1 90px;min-height:90px}.id{flex:0 0 auto;min-height:0;touch-action:pan-y}</style></head>|' app/src/main/assets/index.html
           echo "$CHAVE" | base64 -d > app/chave.p12
           gradle assembleRelease --no-daemon
           cp app/build/outputs/apk/release/app-release.apk EldoriaOnline.apk
